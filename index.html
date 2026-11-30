@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#21152f">
+  <meta name="description" content="Analyze customer review sentiment and find recurring feedback.">
+  <title>Review Lens · AI Customer Review Analysis</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#analyzer">Skip to analyzer</a>
+  <header class="top"><div class="wrap brand"><span class="brand-name"><img class="logo" src="logo.svg" width="40" height="40" alt="">Review Lens</span> <span class="byline">By Rehan Shaikh</span></div></header>
+  <main class="wrap">
+    <header class="hero" data-enter>
+      <div class="hero-copy">
+        <h1>AI customer<br class="desktop-break"> review analysis<span>.</span></h1>
+        <p>See what customers praise, where they run into trouble, and which reviews contain both.</p>
+        <a class="primary hero-action" href="#analyzer">Open analyzer</a>
+      </div>
+      <div class="hero-visual">
+        <img src="review-lens-hero.jpg" alt="An optical lens magnifying a stack of customer review slips" width="1440" height="960" fetchpriority="high">
+      </div>
+    </header>
+
+    <div class="workspace" id="analyzer">
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <div class="heading"><h2 id="input-title">Review input</h2><button id="samples" class="secondary">Load samples</button></div>
+        <form id="review-form">
+          <label for="reviews">Customer reviews</label>
+          <p class="hint" id="input-hint">Paste one review per line, or upload a text file.</p>
+          <textarea id="reviews" aria-describedby="input-hint review-count" maxlength="100000" placeholder="The product works perfectly and arrived quickly."></textarea>
+          <div class="heading input-actions">
+            <label class="upload"><input type="file" id="upload" accept=".txt,text/plain"><span>Upload .txt</span></label>
+            <span class="hint" id="review-count"></span>
+          </div>
+          <div class="buttons"><button class="primary" type="submit">Analyze reviews</button><button class="secondary" id="clear" type="button">Clear</button></div>
+          <p id="message" class="hint" role="status"></p>
+        </form>
+      </section>
+
+      <section class="panel report" aria-labelledby="report-title">
+        <div class="heading"><h2 id="report-title">Sentiment overview</h2><span class="hint" id="report-count"></span></div>
+        <div id="distribution" class="distribution" aria-hidden="true"></div>
+        <div class="stats" id="stats"></div>
+        <div class="themes">
+          <div><h3>Positive feedback</h3><div id="positive-cues" class="chips"></div></div>
+          <div><h3>Negative feedback</h3><div id="negative-cues" class="chips"></div></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel details" aria-labelledby="details-title">
+      <div class="heading"><h2 id="details-title">Review breakdown</h2><button id="export" class="secondary" disabled>Export CSV</button></div>
+      <fieldset id="filters"><legend class="visually-hidden">Filter reviews by sentiment</legend></fieldset>
+      <div id="results"></div>
+    </section>
+
+    <footer class="model-note">
+      <div class="model-visual"><img src="sentiment-glass.jpg" alt="" width="960" height="640" loading="lazy"></div>
+      <details><summary>How the analysis works</summary><p>A Naive Bayes model learns word frequencies from 31 labeled English reviews. It uses those frequencies and simple negation rules to identify feedback. Mixed reviews contain signals in both directions. Unclear reviews have no strong signals. The small training set can miss unfamiliar wording and sarcasm. The analysis runs entirely in your browser.</p></details>
+    </footer>
+  </main>
+</body>
+</html>
